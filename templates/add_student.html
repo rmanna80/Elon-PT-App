@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Add Student – PT App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <a href="{{ url_for('trainer.patients') }}" class="btn btn-outline-secondary btn-sm mb-3">
+            <i class="fas fa-arrow-left me-1"></i>Back to Patients
+        </a>
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Add New Student</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('trainer.add_student') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Student Username</label>
+                        <input type="text" class="form-control" name="username"
+                               placeholder="e.g. jane_smith" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Student Elon Email</label>
+                        <input type="email" class="form-control" name="email"
+                               placeholder="student@elon.edu" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Temporary Password</label>
+                        <input type="text" class="form-control" name="password"
+                               placeholder="Student can change this later" required>
+                        <div class="form-text">Share this with the student so they can log in.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-user-plus me-2"></i>Add Student
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

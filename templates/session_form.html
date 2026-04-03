@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if session else 'New' }} Session – PT App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+
+        <a href="{{ url_for('calendar.view') }}" class="btn btn-outline-secondary btn-sm mb-3">
+            <i class="fas fa-arrow-left me-1"></i>Back to Calendar
+        </a>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-{{ 'edit' if session else 'plus-circle' }} me-2"></i>
+                    {{ 'Edit Session' if session else 'Create New Session' }}
+                </h4>
+            </div>
+            <div class="card-body p-4">
+
+                {% if session %}
+                    {% set action = url_for('sessions.edit', session_id=session.id) %}
+                {% else %}
+                    {% set action = url_for('sessions.new') %}
+                {% endif %}
+                <form method="POST" action="{{ action }}" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="student_id" class="form-label">Student <span class="text-danger">*</span></label>
+                        <select name="student_id" id="student_id" class="form-select" required
+                                {% if session %}disabled{% endif %}>
+                            <option value="">-- Select student --</option>
+                            {% for student in students %}
+                            <option value="{{ student.id }}"
+                                {% if session and session.student_id == student.id %}selected{% endif %}>
+                                {{ student.username }} ({{ student.email }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% if session %}
+                        <input type="hidden" name="student_id" value="{{ session.student_id }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Session Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="title" name="title"
+                               placeholder="e.g. Knee Rehab – Week 3"
+                               value="{{ session.title if session else '' }}" required>
+                    </div>
+
+                    <!-- <div class="mb-3">
+                        <label for="date" class="form-label">Session Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="date" name="date"
+                               value="{{ session.date.isoformat() if session else '' }}" required>
+                    </div> -->
+
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Session Date & Time <span class="text-danger">*</span></label>
+                        <input type="datetime-local" class="form-control" id="date" name="date"
+                            value="{{ session.date.strftime('%Y-%m-%dT%H:%M') if session else '' }}" required>
+                    </div>
+
+                    {% if not session %}
+                    <div class="mb-4">
+                        <label for="document" class="form-label">Upload Document <span class="text-muted">(optional)</span></label>
+                        <input type="file" class="form-control" id="document" name="document"
+                               accept=".pdf,.doc,.docx,.jpg,.png">
+                        <div class="form-text">Accepted: PDF, DOC, DOCX, JPG, PNG — Max 16MB</div>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>{{ 'Save Changes' if session else 'Create Session' }}
+                        </button>
+                        <a href="{{ url_for('calendar.view') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

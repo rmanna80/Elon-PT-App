@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}User Management – PT App{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="fas fa-users-cog me-2 text-primary"></i>User Management</h2>
+
+<!-- Pending Trainer Approvals -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-warning">
+        <h5 class="mb-0"><i class="fas fa-hourglass-half me-2"></i>
+            Pending Trainer Approvals
+            {% if pending_trainers %}
+            <span class="badge bg-danger ms-2">{{ pending_trainers|length }}</span>
+            {% endif %}
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if pending_trainers %}
+        <table class="table table-hover mb-0">
+            <thead><tr>
+                <th>Username</th><th>Email</th><th>Actions</th>
+            </tr></thead>
+            <tbody>
+            {% for user in pending_trainers %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td class="d-flex gap-2">
+                    <form method="POST" action="{{ url_for('admin.approve_user', user_id=user.id) }}">
+                        <button class="btn btn-success btn-sm">
+                            <i class="fas fa-check me-1"></i>Approve
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.reject_user', user_id=user.id) }}"
+                          onsubmit="return confirm('Reject and delete this account?')">
+                        <button class="btn btn-danger btn-sm">
+                            <i class="fas fa-times me-1"></i>Reject
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted mb-0"><em>No pending approvals.</em></p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Approved Trainers -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="fas fa-user-md me-2"></i>Approved Trainers</h5>
+    </div>
+    <div class="card-body">
+        {% if approved_trainers %}
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Username</th><th>Email</th></tr></thead>
+            <tbody>
+            {% for user in approved_trainers %}
+            <tr><td>{{ user.username }}</td><td>{{ user.email }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted mb-0"><em>No approved trainers yet.</em></p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Students -->
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-user-graduate me-2"></i>Students ({{ students|length }})</h5>
+    </div>
+    <div class="card-body">
+        {% if students %}
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Username</th><th>Email</th></tr></thead>
+            <tbody>
+            {% for user in students %}
+            <tr><td>{{ user.username }}</td><td>{{ user.email }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted mb-0"><em>No students registered yet.</em></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

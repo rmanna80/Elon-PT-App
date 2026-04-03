@@ -1,0 +1,68 @@
+/* PT App – Global Styles */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Calendar */
+#calendar {
+    min-height: 500px;
+}
+
+.fc-event {
+    cursor: pointer;
+    border: none !important;
+    font-size: 0.85rem;
+    padding: 2px 4px;
+}
+
+.fc-event:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+    transition: all 0.1s ease;
+}
+
+/* Legend */
+.badge-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: #555;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.25rem;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
